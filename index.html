@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choice Board</title>
+  <meta name="theme-color" content="#e9f4ff" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <div class="dot"></div>
+      <div>
+        <div>Choice Board</div>
+        <div class="muted">Idioma: <strong id="langName">Español</strong> • Voz: <span id="voiceName">Auto</span></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="installBtn" class="pill ghost" style="display:none">Instalar</button>
+      <button id="clearSelBtn" title="Limpiar selección">Limpiar selección</button>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="grid" class="grid" role="list"></div>
+    <p class="muted" id="emptyMsg" style="display:none;margin-top:16px">
+      No hay tarjetas seleccionadas. Abre <strong>Settings</strong> (⚙️) para elegir cuáles mostrar.
+    </p>
+  </main>
+
+  <!-- Modal de contraseña -->
+  <dialog id="passModal">
+    <div class="modal">
+      <header><strong>Acceso a Settings</strong></header>
+      <div class="content">
+        <div class="passwrap">
+          <input id="passInput" type="password" placeholder='Código (p. ej. "Maestro")' />
+          <button id="passOk" class="pill primary">Entrar</button>
+          <button id="passCancel" class="pill ghost">Cancelar</button>
+        </div>
+        <div class="tip">Código requerido para editar la app.</div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal de settings -->
+  <dialog id="settingsModal">
+    <div class="modal">
+      <header><strong>Settings</strong></header>
+      <div class="content">
+        <div class="settings-grid">
+          <section class="section">
+            <h3>Tarjetas visibles</h3>
+            <div id="itemsList" class="list"></div>
+            <div class="tip">Marca las que quieras que aparezcan en la pantalla principal.</div>
+          </section>
+          <section class="section">
+            <h3>Idioma y voz</h3>
+            <div class="row">
+              <label for="langSel"><strong>Idioma</strong></label>
+              <select id="langSel">
+                <option value="es" selected>Español</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="voiceSel"><strong>Voz</strong></label>
+              <select id="voiceSel"><option>Cargando voces…</option></select>
+            </div>
+            <div class="row">
+              <label for="rate"><strong>Velocidad</strong></label>
+              <input id="rate" type="range" min="0.6" max="1.4" step="0.05" value="1" />
+              <span id="rateVal" class="muted">1.0x</span>
+            </div>
+            <div class="tip">Solo se mostrarán voces del idioma seleccionado (Español o Inglés).</div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <button id="resetBtn" class="pill ghost" title="Restablecer a valores originales">Restablecer</button>
+        <button id="saveBtn" class="pill primary">Guardar</button>
+        <button id="closeBtn" class="pill ghost">Cerrar</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
